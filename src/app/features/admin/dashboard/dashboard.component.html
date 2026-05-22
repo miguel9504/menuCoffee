@@ -1,0 +1,238 @@
+<div class="dashboard-page">
+  <!-- Header del Dashboard -->
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <div class="dash-brand">
+        <span class="dash-icon">☕</span>
+        <div>
+          <h1 class="dash-title">Panel de <span class="text-gradient">Control</span></h1>
+          <p class="dash-subtitle">Administra tu menú</p>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <a routerLink="/" class="btn-secondary" id="view-menu-btn">👁️ Ver Menú</a>
+        <button class="btn-danger" (click)="logout()" id="logout-btn">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs de categorías con acciones -->
+  <section class="dash-categories">
+    <div class="category-header">
+      <h2 class="section-label">Categorías</h2>
+      <button class="btn-primary btn-sm" (click)="openNewCategoryForm()" id="add-category-btn">
+        + Nueva Categoría
+      </button>
+    </div>
+
+    <!-- Formulario nueva categoría -->
+    @if (showNewCategoryForm()) {
+      <div class="new-category-form glass-card-strong animate-fade-in" id="new-category-form">
+        <div class="form-row">
+          <input
+            type="text"
+            class="input-field"
+            placeholder="Nombre de categoría..."
+            [value]="newCatNombre()"
+            (input)="newCatNombre.set($any($event.target).value)"
+            id="new-cat-name"
+          />
+          <input
+            type="text"
+            class="input-field icon-input"
+            placeholder="Emoji"
+            [value]="newCatIcono()"
+            (input)="newCatIcono.set($any($event.target).value)"
+            maxlength="4"
+            id="new-cat-icon"
+          />
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary btn-sm" (click)="addCategory()" id="save-category-btn">Guardar</button>
+          <button class="btn-secondary btn-sm" (click)="cancelNewCategory()">Cancelar</button>
+        </div>
+      </div>
+    }
+
+    <!-- Tabs -->
+    <div class="dash-tabs">
+      @for (cat of categories(); track cat.id) {
+        <div class="dash-tab-wrapper">
+          <button
+            class="dash-tab"
+            [class.active]="activeTab() === cat.id"
+            (click)="selectTab(cat.id)"
+            [id]="'dash-tab-' + cat.id"
+          >
+            <span>{{ cat.icono }} {{ cat.nombre }}</span>
+          </button>
+          <button
+            class="btn-icon danger tab-delete"
+            (click)="deleteCategory(cat.id)"
+            title="Eliminar categoría"
+            [id]="'delete-cat-' + cat.id"
+          >
+            🗑️
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Tabla/Cards de productos -->
+  @if (activeTab()) {
+    <section class="dash-products" id="products-section">
+      <h2 class="section-label">Productos</h2>
+
+      <!-- Formulario agregar producto -->
+      <div class="add-product-form glass-card-strong" id="add-product-form">
+        <h3 class="form-title">Agregar producto</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="new-item-name">Nombre</label>
+            <input
+              type="text"
+              id="new-item-name"
+              class="input-field"
+              placeholder="Nombre del producto"
+              [value]="newItemNombre()"
+              (input)="newItemNombre.set($any($event.target).value)"
+            />
+          </div>
+          <div class="form-field">
+            <label for="new-item-desc">Descripción</label>
+            <input
+              type="text"
+              id="new-item-desc"
+              class="input-field"
+              placeholder="Breve descripción"
+              [value]="newItemDescripcion()"
+              (input)="newItemDescripcion.set($any($event.target).value)"
+            />
+          </div>
+          <div class="form-field">
+            <label for="new-item-price">Precio (COP)</label>
+            <input
+              type="number"
+              id="new-item-price"
+              class="input-field"
+              placeholder="0"
+              min="0"
+              [value]="newItemPrecio()"
+              (input)="newItemPrecio.set(+$any($event.target).value)"
+            />
+          </div>
+          <div class="form-field form-field-action">
+            <button
+              class="btn-primary"
+              (click)="addItem()"
+              [disabled]="!newItemNombre() || newItemPrecio() <= 0"
+              id="add-item-btn"
+            >
+              + Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de productos -->
+      <div class="products-list">
+        @for (item of currentItems(); track item.id; let i = $index) {
+          <div
+            class="product-card glass-card"
+            [class.editing]="editingItemId() === item.id"
+            [class.disabled-item]="!item.disponible"
+            [style.animation-delay]="(i * 0.05) + 's'"
+            [id]="'product-' + item.id"
+          >
+            @if (editingItemId() === item.id) {
+              <!-- Modo Edición -->
+              <div class="edit-form">
+                <div class="edit-fields">
+                  <input
+                    type="text"
+                    class="input-field"
+                    placeholder="Nombre"
+                    [value]="editNombre()"
+                    (input)="editNombre.set($any($event.target).value)"
+                    id="edit-name"
+                  />
+                  <input
+                    type="text"
+                    class="input-field"
+                    placeholder="Descripción"
+                    [value]="editDescripcion()"
+                    (input)="editDescripcion.set($any($event.target).value)"
+                    id="edit-desc"
+                  />
+                  <input
+                    type="number"
+                    class="input-field"
+                    placeholder="Precio"
+                    min="0"
+                    [value]="editPrecio()"
+                    (input)="editPrecio.set(+$any($event.target).value)"
+                    id="edit-price"
+                  />
+                </div>
+                <div class="edit-actions">
+                  <button class="btn-primary btn-sm" (click)="saveEdit()" id="save-edit-btn">✅ Guardar</button>
+                  <button class="btn-secondary btn-sm" (click)="cancelEdit()">Cancelar</button>
+                </div>
+              </div>
+            } @else {
+              <!-- Modo Vista -->
+              <div class="product-info">
+                <div class="product-main">
+                  <h4 class="product-name">{{ item.nombre }}</h4>
+                  <p class="product-desc">{{ item.descripcion }}</p>
+                </div>
+                <span class="product-price">{{ formatPrice(item.precio) }}</span>
+              </div>
+              <div class="product-actions">
+                <button
+                  class="btn-icon"
+                  (click)="toggleDisponible(item)"
+                  [title]="item.disponible ? 'Desactivar' : 'Activar'"
+                  [id]="'toggle-' + item.id"
+                >
+                  {{ item.disponible ? '👁️' : '🚫' }}
+                </button>
+                <button
+                  class="btn-icon"
+                  (click)="startEdit(item)"
+                  title="Editar"
+                  [id]="'edit-' + item.id"
+                >
+                  ✏️
+                </button>
+                <button
+                  class="btn-icon danger"
+                  (click)="deleteItem(item.id)"
+                  title="Eliminar"
+                  [id]="'delete-' + item.id"
+                >
+                  🗑️
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        @if (currentItems().length === 0) {
+          <div class="empty-state glass-card-strong">
+            <span class="empty-icon">📭</span>
+            <p>No hay productos en esta categoría. ¡Agrega el primero!</p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Toast -->
+  @if (toastVisible()) {
+    <div class="toast animate-fade-in-up" id="toast-notification">
+      {{ toastMessage() }}
+    </div>
+  }
+</div>

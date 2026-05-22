@@ -1,0 +1,54 @@
+<div class="menu-page">
+  <div class="page-decor page-decor-top"></div>
+  <!-- Header del menú -->
+  <header class="menu-header">
+    <h1 class="menu-main-title">KEPLER COFFEE</h1>
+    <p class="menu-tagline">EL ARTE DE LA ESPECIALIDAD</p>
+  </header>
+
+  <!-- Contenido del menú en columnas -->
+  <div class="menu-content">
+    @for (cat of categories(); track cat.id) {
+      <!-- Sección de categoría -->
+      <section class="menu-section" [id]="'section-' + cat.id">
+        <!-- Título de categoría -->
+        <div class="category-header">
+          <h2 class="category-title">{{ cat.nombre }}</h2>
+          <div class="category-underline"></div>
+        </div>
+
+        <!-- Items en columnas -->
+        <div class="menu-items-grid">
+          @for (item of getItems(cat.id); track item.id) {
+            <div class="menu-item">
+              <div class="item-details">
+                <div class="item-name">{{ item.nombre }}</div>
+                @if (item.descripcion) {
+                  <p class="item-description">{{ item.descripcion }}</p>
+                }
+              </div>
+              <div class="item-price">{{ formatPrice(item.precio) }}</div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- Footer del menú -->
+  <footer class="menu-footer">
+    <div class="footer-process">
+      <div class="process-step"><span class="process-step-index">1</span><span class="process-step-text">Cosecha</span></div>
+      <div class="process-step"><span class="process-step-index">2</span><span class="process-step-text">Despulpado</span></div>
+      <div class="process-step"><span class="process-step-index">3</span><span class="process-step-text">Secado</span></div>
+      <div class="process-step"><span class="process-step-index">4</span><span class="process-step-text">Tostión</span></div>
+      <div class="process-step"><span class="process-step-index">5</span><span class="process-step-text">Molienda</span></div>
+      <div class="process-step"><span class="process-step-index">6</span><span class="process-step-text">Taza</span></div>
+    </div>
+    <p class="footer-text">LA RUTA DEL CAFÉ</p>
+    <p class="footer-location">TUNJA · COLOMBIA</p>
+    <a routerLink="/login" class="admin-link" id="admin-access-link" title="Administración">⚙</a>
+  </footer>
+  <div class="page-decor page-decor-bottom"></div>
+
+</div>

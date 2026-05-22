@@ -1,0 +1,337 @@
+/* ===== KEPLER COFFEE MENU STYLE ===== */
+
+.menu-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5ede3;
+  color: #3f5a48;
+  padding: 2rem 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(113, 125, 106, 0.18);
+  box-shadow: 0 24px 70px rgba(99, 108, 94, 0.08);
+}
+
+.menu-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(119, 140, 112, 0.16), transparent 17%),
+    radial-gradient(circle at 88% 14%, rgba(166, 142, 111, 0.12), transparent 15%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 40% 60%, rgba(255, 255, 255, 0.18));
+  pointer-events: none;
+}
+
+.menu-page::after {
+  content: '';
+  position: absolute;
+  right: -12%;
+  bottom: -8%;
+  width: 420px;
+  height: 420px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%236d8a74' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' opacity='0.16'%3E%3Cpath d='M44 220c24-36 67-62 108-70 31-6 66-5 88 5'/%3E%3Cpath d='M96 176c18-15 42-20 63-14'/%3E%3Cpath d='M136 134c10-9 22-12 34-9'/%3E%3Ccircle cx='207' cy='127' r='10'/%3E%3Ccircle cx='161' cy='176' r='12'/%3E%3Ccircle cx='116' cy='206' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.menu-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Header --- */
+.menu-header {
+  text-align: center;
+  margin-bottom: 2.2rem;
+  padding: 1.5rem 0 1rem;
+  position: relative;
+}
+
+.menu-header::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  width: 120px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: rgba(92, 116, 96, 0.28);
+}
+
+.menu-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #3f5a48;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.menu-tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: #6a8f75;
+}
+
+.menu-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* --- Sections --- */
+.menu-section {
+  padding: 1.4rem 0;
+  background: transparent;
+  border: none;
+}
+
+.menu-items-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* --- Category Header --- */
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.category-header::before,
+.category-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(92, 116, 96, 0.22);
+}
+
+.category-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4f6c56;
+  margin: 0;
+}
+
+.category-underline {
+  width: 70px;
+  height: 2px;
+  background: #7b967d;
+  margin: 0.35rem auto 0;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(92, 116, 96, 0.12);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.item-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #53735f;
+  line-height: 1.35;
+}
+
+.item-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #68856d;
+  white-space: nowrap;
+}
+
+.item-description {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #7a9c86;
+  line-height: 1.2;
+  margin-top: 0.25rem;
+}
+
+/* --- Footer --- */
+.menu-footer {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(117, 138, 111, 0.24);
+}
+
+.footer-process {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.process-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  color: #3c5c47;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.process-step:not(:last-child)::after {
+  content: '•';
+  position: absolute;
+  right: -0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(92, 121, 89, 0.45);
+  font-size: 0.8rem;
+}
+
+.process-step-index {
+  display: none;
+}
+
+.process-step-text {
+  letter-spacing: 0.08em;
+}
+
+.footer-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: #3c5f4b;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.footer-location {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: #4d6e59;
+  text-transform: uppercase;
+}
+
+.admin-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 1rem;
+  opacity: 0.2;
+  color: #2f5c47;
+  padding: 0.5rem;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.admin-link:hover {
+  opacity: 0.4;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 768px) {
+  .menu-page {
+    padding: 2.5rem 2rem;
+  }
+
+  .menu-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .category-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-page {
+    padding: 3rem 3rem;
+  }
+
+  .menu-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .menu-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .menu-main-title {
+    font-size: 3.6rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .menu-content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===== Print ===== */
+@page {
+  size: A4 landscape;
+  margin: 1.5cm;
+}
+
+@media print {
+  body,
+  html {
+    width: 297mm;
+    height: 210mm;
+  }
+
+  .menu-page {
+    padding: 1.5cm;
+    color: #2f5c47;
+    background: #ffffff;
+  }
+
+  .menu-content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-section {
+    page-break-inside: avoid;
+    break-inside: avoid-column;
+  }
+
+  .admin-link {
+    display: none;
+  }
+}
